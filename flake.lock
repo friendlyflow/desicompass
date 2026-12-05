@@ -26,16 +26,16 @@
         "sicompass-ui": "sicompass-ui"
       },
       "locked": {
-        "lastModified": 1796482425,
-        "narHash": "sha256-2PAZ7msvlhzZZvt1PxbLdfwA5EWUF2Lc9Bm3B25JXP8=",
+        "lastModified": 1796487026,
+        "narHash": "sha256-w5CikrPAeGSEfx6NzJJuJ+OA90NBOWg4z5ncf4ro/H0=",
         "owner": "friendlyflow",
         "repo": "loginsicompass",
-        "rev": "e24f0bc3c10f63ce7d29e0be923d8e6f1e718a62",
+        "rev": "b893154406e165c783752b5c52bb9196ebe4e285",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.5",
+        "ref": "v0.2.6",
         "repo": "loginsicompass",
         "type": "github"
       }
@@ -74,16 +74,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796481274,
-        "narHash": "sha256-Y22dJicDI9C4G7nSa/P8jRkHk2skKYTWnMpML3UWD6I=",
+        "lastModified": 1796486527,
+        "narHash": "sha256-UajLvAINf3HdrGNhXzryC+nevSBnuarNDEwwiFKa5zY=",
         "owner": "friendlyflow",
         "repo": "sicompass",
-        "rev": "a7748659b3d49b0430523b8f825a0846db1aff37",
+        "rev": "f15f5b3df49b7d36ea224b95542c2d742fc99cc3",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.10",
+        "ref": "v0.2.11",
         "repo": "sicompass",
         "type": "github"
       }
@@ -100,16 +100,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796480920,
-        "narHash": "sha256-Fx+R+WSacinvG1P5oLcD2etV7yDSmG469tMXU/76W8E=",
+        "lastModified": 1796486488,
+        "narHash": "sha256-6CkQ1ibq02gWi5BRay8woLv7etfo9MNxwbScDUtwjHQ=",
         "owner": "friendlyflow",
         "repo": "sicompass-ui",
-        "rev": "4a20eb3cf35d227033f0ac0ae4cda05b950546c5",
+        "rev": "2646087e66b5b5b542679324fa0b62b28bd34329",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.7",
+        "ref": "v0.2.8",
         "repo": "sicompass-ui",
         "type": "github"
       }
