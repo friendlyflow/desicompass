@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.7
+
+Runs sicompass 0.2.10 and loginsicompass 0.2.5.
+
+- Reduce motion in the superkey's accessibility settings, shared with sicompass and the login screen, and as `services.desicompass.accessibility.reduceMotion` in the NixOS module. It holds every animation still.
+- The tutorial in the superkey is the one from sicompass 0.2.10, with its section Animation, with CSS. The Store in the superkey can install games, which draw on a canvas with sound, through sicompass-ui 0.2.7.
+
 ## 0.2.6
 
 Runs sicompass 0.2.8 and loginsicompass 0.2.4.

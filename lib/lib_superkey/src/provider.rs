@@ -713,13 +713,11 @@ pub fn value_label(key: &str, value: &str) -> String {
         | KEY_SHOULDER_SURFING
         | KEY_REDUCE_MOTION
         | bar::KEY_SECONDS
-        | bar::KEY_KEYSTROKES => {
-            t(if value == "true" {
-                "superkey-on"
-            } else {
-                "superkey-off"
-            })
-        }
+        | bar::KEY_KEYSTROKES => t(if value == "true" {
+            "superkey-on"
+        } else {
+            "superkey-off"
+        }),
         _ => value.to_owned(),
     }
 }
