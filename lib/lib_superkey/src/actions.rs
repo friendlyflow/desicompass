@@ -97,6 +97,7 @@ fn setting_key(s: &str) -> Option<&'static str> {
 pub fn is_switch(key: &str) -> bool {
     key == accessibility::KEY_SCREEN_READER
         || key == accessibility::KEY_SHOULDER_SURFING
+        || key == accessibility::KEY_REDUCE_MOTION
         || key == bar::KEY_SECONDS
         || key == bar::KEY_KEYSTROKES
 }
@@ -105,7 +106,8 @@ pub fn is_switch(key: &str) -> bool {
 mod tests {
     use super::*;
     use sicompass_ui::accessibility::{
-        KEY_COLOR_SCHEME, KEY_FONT_SCALE, KEY_LANGUAGE, KEY_SCREEN_READER, KEY_SHOULDER_SURFING,
+        KEY_COLOR_SCHEME, KEY_FONT_SCALE, KEY_LANGUAGE, KEY_REDUCE_MOTION, KEY_SCREEN_READER,
+        KEY_SHOULDER_SURFING,
     };
 
     #[test]
@@ -119,6 +121,7 @@ mod tests {
             Action::Logout,
             Action::Toggle(KEY_SCREEN_READER),
             Action::Toggle(KEY_SHOULDER_SURFING),
+            Action::Toggle(KEY_REDUCE_MOTION),
             Action::Set(KEY_FONT_SCALE, "2.00".into()),
             Action::Set(KEY_COLOR_SCHEME, "light".into()),
             Action::Set(KEY_LANGUAGE, "nl-BE".into()),

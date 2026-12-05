@@ -25,6 +25,7 @@ superkey-setting-font-scale = taille du texte
 superkey-setting-color-scheme = jeu de couleurs
 superkey-setting-language = langue
 superkey-setting-shoulder-surfing = protection contre l'espionnage (écran vide)
+superkey-setting-reduce-motion = réduire les animations (elles restent immobiles)
 superkey-setting-changed = { $setting } : { $value }
 superkey-setting-failed = Impossible d'enregistrer { $setting } : { $error }
 

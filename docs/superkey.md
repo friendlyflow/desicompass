@@ -160,12 +160,13 @@ them is written there atomically, under a lock, and the others follow it on
 their next poll. Below it sit the machine's defaults,
 `/etc/sicompass/accessibility.json`, which nothing writes at runtime.
 
-Accessibility's rows are a checkbox for the screen reader and for
-shoulder-surfing protection, and a radio group for the font scale. Enter ticks a
+Accessibility's rows are a checkbox for the screen reader, for
+shoulder-surfing protection and for reduce motion, and a radio group for the
+font scale. Enter ticks a
 checkbox or chooses an option.
 
 The superkey applies the display settings to itself (colour scheme, font scale,
-shoulder-surfing protection, language), but never starts or stops a screen
+shoulder-surfing protection, reduce motion, language), but never starts or stops a screen
 reader. In the session, sicompass owns Orca, and a second owner would start a
 second Orca.
 

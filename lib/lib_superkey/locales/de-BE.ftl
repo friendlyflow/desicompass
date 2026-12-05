@@ -25,6 +25,7 @@ superkey-setting-font-scale = Schriftgröße
 superkey-setting-color-scheme = Farbschema
 superkey-setting-language = Sprache
 superkey-setting-shoulder-surfing = Sichtschutz (leerer Bildschirm)
+superkey-setting-reduce-motion = Bewegung reduzieren (Animationen stehen still)
 superkey-setting-changed = { $setting }: { $value }
 superkey-setting-failed = { $setting } konnte nicht gespeichert werden: { $error }
 

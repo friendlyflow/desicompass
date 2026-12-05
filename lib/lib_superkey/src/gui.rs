@@ -686,6 +686,7 @@ pub fn apply_startup(r: &mut AppRenderer, settings: &AccessibilitySettings, stan
         PaletteTheme::Dark
     };
     r.privacy_blank = settings.shoulder_surfing_protection == Some(true);
+    r.reduce_motion = settings.reduce_motion == Some(true);
     open_in_search(r, &landing(Section::Root, &[]));
     // Off screen until the compositor says `show`.
     r.suspended = !standalone;

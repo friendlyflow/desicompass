@@ -637,6 +637,15 @@
                   working.
                 '';
               };
+
+              reduceMotion = lib.mkOption {
+                type = lib.types.nullOr lib.types.bool;
+                default = null;
+                description = ''
+                  Hold every animation and transition still, in the session
+                  and at the login screen.
+                '';
+              };
             };
 
             xkbLayout = lib.mkOption {

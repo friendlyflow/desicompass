@@ -42,7 +42,7 @@ zbus = { version = "5", default-features = false, features = ["blocking-api", "a
 # between releases and a `tag` at a release. For local work, uncomment the
 # `[patch]` sections at the bottom of the workspace's root Cargo.toml.
 sicompass-sdk = "0.9.17"
-sicompass-ui = { git = "https://github.com/friendlyflow/sicompass-ui", tag = "v0.2.5" }
+sicompass-ui = { git = "https://github.com/friendlyflow/sicompass-ui", rev = "a0614ba3b90b0bafc3a73f1b7ebce46056125c4e" }
 # The Tutorial and Store sections: sicompass's own tutorial and Store
 # providers, which the app leaves out in a session. Never published, so pinned
 # by git like sicompass-ui, both to the same sicompass commit, and that commit

@@ -30,6 +30,7 @@ superkey-setting-font-scale = font scale
 superkey-setting-color-scheme = color scheme
 superkey-setting-language = language
 superkey-setting-shoulder-surfing = shoulder-surfing protection (blank screen)
+superkey-setting-reduce-motion = reduce motion (animations hold still)
 superkey-setting-changed = { $setting }: { $value }
 superkey-setting-failed = Could not save { $setting }: { $error }
 

@@ -25,6 +25,7 @@ superkey-setting-font-scale = tekstgrootte
 superkey-setting-color-scheme = kleurenschema
 superkey-setting-language = taal
 superkey-setting-shoulder-surfing = schermbescherming (blanco scherm)
+superkey-setting-reduce-motion = beweging beperken (animaties staan stil)
 superkey-setting-changed = { $setting }: { $value }
 superkey-setting-failed = Kon { $setting } niet bewaren: { $error }
 

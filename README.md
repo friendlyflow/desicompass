@@ -66,8 +66,9 @@ Super held after its name (`Status [b]`):
   is here rather than in Sicompass, which starts what you install within a
   second. Inside it the superkey works like Sicompass too.
 - **Settings**: the colour scheme and the language, then two groups.
-  **Accessibility** holds the screen reader, the font scale and
-  shoulder-surfing protection. **Bar** holds where the bar sits, whether its
+  **Accessibility** holds the screen reader, the font scale,
+  shoulder-surfing protection and reduce motion, which holds every animation
+  still. **Bar** holds where the bar sits, whether its
   clock shows seconds and whether it shows the keys you press.
 - **Controls**: suspend, restart, shut down and log out.
 - every installed program, by name.
@@ -208,6 +209,7 @@ services.desicompass.accessibility = {
   colorScheme = "light";     # "dark" or "light"
   language = "nl-BE";        # "en-US", "nl-BE", "fr-BE" or "de-BE"
   shoulderSurfingProtection = false;
+  reduceMotion = false;      # hold every animation still
 };
 ```
 

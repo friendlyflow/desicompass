@@ -12,7 +12,8 @@
 //! + Settings [s]
 //!   +R color scheme       dark, light
 //!   +R language           the four languages, each named in itself
-//!   + Accessibility       screen reader, font scale, shoulder-surfing protection
+//!   + Accessibility       screen reader, font scale, shoulder-surfing protection,
+//!                         reduce motion
 //!   + Bar                 where the bar sits, seconds on its clock, the keys
 //!                         being pressed
 //! + Controls [c]          suspend, restart, shut down, log out
@@ -51,7 +52,7 @@ use sicompass_store::StoreProvider;
 use sicompass_tutorial::TutorialProvider;
 use sicompass_ui::accessibility::{
     AccessibilitySettings, COLOR_SCHEMES, FONT_SCALES, KEY_COLOR_SCHEME, KEY_FONT_SCALE,
-    KEY_LANGUAGE, KEY_SCREEN_READER, KEY_SHOULDER_SURFING, LANGUAGES,
+    KEY_LANGUAGE, KEY_REDUCE_MOTION, KEY_SCREEN_READER, KEY_SHOULDER_SURFING, LANGUAGES,
 };
 
 use crate::actions::{Action, function_name, parse};
@@ -153,9 +154,10 @@ const CHOICES: [&str; 1] = [KEY_FONT_SCALE];
 const BAR_CHOICES: [&str; 1] = [bar::KEY_POSITION];
 
 /// Every on/off setting: the accessibility ones, then the bar's.
-const SWITCHES: [&str; 4] = [
+const SWITCHES: [&str; 5] = [
     KEY_SCREEN_READER,
     KEY_SHOULDER_SURFING,
+    KEY_REDUCE_MOTION,
     bar::KEY_SECONDS,
     bar::KEY_KEYSTROKES,
 ];
@@ -375,6 +377,7 @@ impl SuperkeyProvider {
             out.push(self.radio(key));
         }
         out.push(checkbox(on(KEY_SHOULDER_SURFING), KEY_SHOULDER_SURFING));
+        out.push(checkbox(on(KEY_REDUCE_MOTION), KEY_REDUCE_MOTION));
         out
     }
 
@@ -692,6 +695,7 @@ pub fn setting_label(key: &str) -> String {
         KEY_COLOR_SCHEME => "superkey-setting-color-scheme",
         KEY_LANGUAGE => "superkey-setting-language",
         KEY_SHOULDER_SURFING => "superkey-setting-shoulder-surfing",
+        KEY_REDUCE_MOTION => "superkey-setting-reduce-motion",
         bar::KEY_POSITION => "superkey-setting-bar-position",
         bar::KEY_SECONDS => "superkey-setting-bar-seconds",
         bar::KEY_KEYSTROKES => "superkey-setting-bar-keystrokes",
@@ -705,7 +709,11 @@ pub fn value_label(key: &str, value: &str) -> String {
         KEY_COLOR_SCHEME => t(&format!("superkey-color-{value}")),
         KEY_LANGUAGE => t(&format!("superkey-language-{value}")),
         bar::KEY_POSITION => t(&format!("superkey-bar-{value}")),
-        KEY_SCREEN_READER | KEY_SHOULDER_SURFING | bar::KEY_SECONDS | bar::KEY_KEYSTROKES => {
+        KEY_SCREEN_READER
+        | KEY_SHOULDER_SURFING
+        | KEY_REDUCE_MOTION
+        | bar::KEY_SECONDS
+        | bar::KEY_KEYSTROKES => {
             t(if value == "true" {
                 "superkey-on"
             } else {
@@ -1220,6 +1228,7 @@ mod tests {
                 "<checkbox>screen reader",
                 "+<radio>font scale",
                 "<checkbox>shoulder-surfing protection (blank screen)",
+                "<checkbox>reduce motion (animations hold still)",
             ]
         );
         p.pop_path();
