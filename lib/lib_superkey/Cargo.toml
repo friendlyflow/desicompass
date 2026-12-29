@@ -41,8 +41,8 @@ zbus = { version = "5", default-features = false, features = ["blocking-api", "a
 # two copies. sicompass-ui is not on crates.io: pinned by git, to a `rev`
 # between releases and a `tag` at a release. For local work, uncomment the
 # `[patch]` sections at the bottom of the workspace's root Cargo.toml.
-sicompass-sdk = "0.9.18"
-sicompass-ui = { git = "https://github.com/friendlyflow/sicompass-ui", tag = "v0.2.8" }
+sicompass-sdk = "0.9.21"
+sicompass-ui = { git = "https://github.com/friendlyflow/sicompass-ui", rev = "9542851203fe421324dbf8d2ad1e140e527637eb" }
 # The Tutorial and Store sections: sicompass's own tutorial and Store
 # providers, which the app leaves out in a session. Never published, so pinned
 # by git like sicompass-ui, both to the same sicompass commit, and that commit

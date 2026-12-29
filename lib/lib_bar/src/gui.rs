@@ -58,10 +58,9 @@ pub struct Options {
     pub standalone: bool,
 }
 
-/// `0xRRGGBBAA` as the clear colour's floats.
+/// `0xRRGGBBAA` as the clear colour's floats, in linear light: the swapchain is sRGB.
 fn rgba_f32(c: u32) -> [f32; 4] {
-    let [r, g, b, a] = c.to_be_bytes();
-    [r, g, b, a].map(|v| f32::from(v) / 255.0)
+    sicompass_ui::color::to_linear(c)
 }
 
 /// The bar's height in logical pixels, for `place`: [`LINES`] lines, or a
