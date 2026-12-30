@@ -26,17 +26,17 @@
         "sicompass-ui": "sicompass-ui"
       },
       "locked": {
-        "lastModified": 1796487026,
-        "narHash": "sha256-w5CikrPAeGSEfx6NzJJuJ+OA90NBOWg4z5ncf4ro/H0=",
+        "lastModified": 1798615312,
+        "narHash": "sha256-59NT2jo9GLxj3LvcdN97uZqmtawqKEpLA3qiZ22heoY=",
         "owner": "friendlyflow",
         "repo": "loginsicompass",
-        "rev": "b893154406e165c783752b5c52bb9196ebe4e285",
+        "rev": "7f085c61bf0954dbb8fee81aff81230fe41ac11c",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.6",
         "repo": "loginsicompass",
+        "rev": "7f085c61bf0954dbb8fee81aff81230fe41ac11c",
         "type": "github"
       }
     },
@@ -74,17 +74,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796486527,
-        "narHash": "sha256-UajLvAINf3HdrGNhXzryC+nevSBnuarNDEwwiFKa5zY=",
+        "lastModified": 1798615317,
+        "narHash": "sha256-Odvc64xS9m1e105RSfm2MXXSH/1cJDxDA23w8PDLA50=",
         "owner": "friendlyflow",
         "repo": "sicompass",
-        "rev": "f15f5b3df49b7d36ea224b95542c2d742fc99cc3",
+        "rev": "4258e70ddf75b22539bf5d290452fbaaed32dba0",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.11",
         "repo": "sicompass",
+        "rev": "4258e70ddf75b22539bf5d290452fbaaed32dba0",
         "type": "github"
       }
     },
