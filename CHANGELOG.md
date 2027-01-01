@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.8
+
+Runs sicompass 0.2.16 and loginsicompass 0.2.7.
+
+- The superkey and the bar show colours as they are written. They were too light.
+- In the superkey the mark before a row is said, and shown in braille, by its letters: `ra` for the arrow right, nothing for the dash, and `la` before the name of the parent. An empty row says "blank".
+- In the superkey every key in a field says what it did, and a typed key is heard once, whatever Orca's echo is set to. Where Orca hears the keyboard, the field is a real text field to it, so its own echo by character, word and sentence works.
+- Ctrl+M lists the keys that work on the line you are on. It was `m`.
+- The tutorial and the Store in the superkey are the ones from sicompass 0.2.16. The Store shows what is installed at every level right after an install or uninstall.
+
 ## 0.2.7
 
 Runs sicompass 0.2.11 and loginsicompass 0.2.6.

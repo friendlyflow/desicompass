@@ -13,12 +13,12 @@
     # greeter runs inside it too. Following our nixpkgs keeps one nixpkgs in
     # the system closure rather than several.
     sicompass = {
-      url = "github:friendlyflow/sicompass/4258e70ddf75b22539bf5d290452fbaaed32dba0";
+      url = "github:friendlyflow/sicompass/v0.2.16";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.crane.follows = "crane";
     };
     loginsicompass = {
-      url = "github:friendlyflow/loginsicompass/7f085c61bf0954dbb8fee81aff81230fe41ac11c";
+      url = "github:friendlyflow/loginsicompass/v0.2.7";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.crane.follows = "crane";
     };

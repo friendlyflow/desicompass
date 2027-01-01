@@ -26,17 +26,17 @@
         "sicompass-ui": "sicompass-ui"
       },
       "locked": {
-        "lastModified": 1798615312,
-        "narHash": "sha256-59NT2jo9GLxj3LvcdN97uZqmtawqKEpLA3qiZ22heoY=",
+        "lastModified": 1798826875,
+        "narHash": "sha256-vFDevZdL6+DWszYvv4y7MGgM5IXqBT8tq8J+4UbboWM=",
         "owner": "friendlyflow",
         "repo": "loginsicompass",
-        "rev": "7f085c61bf0954dbb8fee81aff81230fe41ac11c",
+        "rev": "bddc2c0af60dbe76b647d0206832b6e6b38ddd98",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
+        "ref": "v0.2.7",
         "repo": "loginsicompass",
-        "rev": "7f085c61bf0954dbb8fee81aff81230fe41ac11c",
         "type": "github"
       }
     },
@@ -74,17 +74,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1798615317,
-        "narHash": "sha256-Odvc64xS9m1e105RSfm2MXXSH/1cJDxDA23w8PDLA50=",
+        "lastModified": 1798828759,
+        "narHash": "sha256-DwcaI27bemUz4CpNuRI2lDPxKg09ISqdCPSp/EVvvnI=",
         "owner": "friendlyflow",
         "repo": "sicompass",
-        "rev": "4258e70ddf75b22539bf5d290452fbaaed32dba0",
+        "rev": "e02be0210f51aea4f1554d0214f3ace603fd4cd5",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
+        "ref": "v0.2.16",
         "repo": "sicompass",
-        "rev": "4258e70ddf75b22539bf5d290452fbaaed32dba0",
         "type": "github"
       }
     },
@@ -100,16 +100,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796486488,
-        "narHash": "sha256-6CkQ1ibq02gWi5BRay8woLv7etfo9MNxwbScDUtwjHQ=",
+        "lastModified": 1798825552,
+        "narHash": "sha256-/oNTJBchhBI6Sds5x/JEHe1wokst/6S3Es8A25phxxI=",
         "owner": "friendlyflow",
         "repo": "sicompass-ui",
-        "rev": "2646087e66b5b5b542679324fa0b62b28bd34329",
+        "rev": "611988357046839636e0626bf743019ae45b8db7",
         "type": "github"
       },
       "original": {
         "owner": "friendlyflow",
-        "ref": "v0.2.8",
+        "ref": "v0.2.14",
         "repo": "sicompass-ui",
         "type": "github"
       }
