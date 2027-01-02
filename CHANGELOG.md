@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Ctrl+Shift+M in the superkey's tutorial and Store explains only the modes the superkey has. It listed the app's too, such as the tab switcher and goto mode.
+
 ## 0.2.8
 
 Runs sicompass 0.2.16 and loginsicompass 0.2.7.

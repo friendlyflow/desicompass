@@ -19,6 +19,7 @@ use desicompass_bar_protocol::settings::BarSettingsFile;
 use desicompass_bar_protocol::status::{self, Notification, StatusFile, StatusSnapshot, TrayItem};
 use desicompass_superkey::apps::Catalogue;
 use desicompass_superkey::gui::{BarLink, SuperkeyHooks, apply_startup, build};
+use desicompass_superkey::i18n::MODES;
 use desicompass_superkey::ipc::Ipc;
 use desicompass_superkey::power;
 use desicompass_superkey::status::RecordedActions;
@@ -831,4 +832,128 @@ fn the_tutorial_has_no_tabs_undo_or_timeline_in_the_superkey() {
     assert_eq!(h.r.tabs.len(), 1);
     assert_eq!(h.r.coordinate, Coordinate::General);
     assert_eq!(h.row_with("Practice checkbox"), ticked);
+}
+
+const CTRL: Mod = Mod::LCTRLMOD;
+const SHIFT: Mod = Mod::LSHIFTMOD;
+
+impl Harness {
+    fn chord(&mut self, k: Keycode, m: Mod) {
+        sicompass_ui::events::dispatch_key(&mut self.r, Some(k), m);
+        self.frame();
+    }
+}
+
+/// Ctrl+Shift+M explains the modes the superkey has, and no others.
+#[test]
+fn the_modes_manual_lists_the_superkeys_own_modes() {
+    for section in [Section::Tutorial, Section::Store] {
+        let mut h = harness();
+        h.show(section, windows());
+        h.frame();
+        h.chord(Keycode::M, CTRL | SHIFT);
+        assert_eq!(h.r.coordinate, Coordinate::ModesManual);
+        let expected: Vec<String> = MODES
+            .iter()
+            .map(|id| format!("- {}", sicompass_ui::app_state::modes_manual_line(id)))
+            .collect();
+        assert_eq!(h.rows(), expected);
+        assert_eq!(h.r.list_index, 0, "on general mode, where it was opened");
+        h.key(Keycode::Escape);
+        assert_eq!(h.r.coordinate, Coordinate::General);
+    }
+}
+
+/// No key opens a mode that list leaves out, but for the two `MODES` names.
+#[test]
+fn no_key_opens_a_mode_the_modes_manual_leaves_out() {
+    let none = Mod::empty();
+    for section in [Section::Tutorial, Section::Store] {
+        let mut h = harness();
+        h.show(section, windows());
+        h.frame();
+        for (k, m) in [
+            (Keycode::C, none),
+            (Keycode::D, none),
+            (Keycode::F, none),
+            (Keycode::G, none),
+            (Keycode::S, none),
+            (Keycode::T, none),
+            (Keycode::V, none),
+            (Keycode::Z, none),
+            (Keycode::Tab, none),
+            (Keycode::Colon, none),
+            (Keycode::Semicolon, SHIFT),
+            (Keycode::Semicolon, CTRL | SHIFT),
+            (Keycode::F, CTRL),
+            (Keycode::M, CTRL),
+            (Keycode::M, CTRL | SHIFT),
+            (Keycode::T, CTRL | SHIFT),
+            (Keycode::V, CTRL | SHIFT),
+        ] {
+            h.chord(k, m);
+            let mode = h.r.mode_id();
+            assert!(
+                MODES.contains(&mode) || mode == "command",
+                "{k:?} with {m:?} opens {mode}"
+            );
+            if mode == "command" && k != Keycode::C {
+                assert!(h.rows().is_empty(), "commands to run: list the mode");
+            }
+            if mode != "general" {
+                h.key(Keycode::Escape);
+            }
+            assert_eq!(h.r.coordinate, Coordinate::General, "after {k:?}");
+        }
+    }
+}
+
+/// And each mode on it can be got into here. Insert scroll is insert mode in a text taller
+/// than the window, which takes a window to measure, so it is not pressed for.
+#[test]
+fn every_mode_of_the_modes_manual_is_in_the_superkey() {
+    let none = Mod::empty();
+    let mut seen = vec!["general", "insert-scroll"];
+    let mut h = harness();
+    h.getting_started();
+    assert_eq!(h.r.mode_id(), "general");
+    h.go_to("Edit me");
+    for keys in [
+        &[(Keycode::I, none)][..],
+        &[(Keycode::I, none), (Keycode::F, CTRL)],
+        &[(Keycode::F, none)],
+        &[(Keycode::F, CTRL)],
+        &[(Keycode::S, none)],
+        &[(Keycode::S, none), (Keycode::F, CTRL)],
+        &[(Keycode::Tab, none)],
+        &[(Keycode::M, CTRL)],
+        &[(Keycode::M, CTRL | SHIFT)],
+    ] {
+        for (k, m) in keys {
+            h.chord(*k, *m);
+        }
+        seen.push(h.r.mode_id());
+        for _ in keys {
+            h.key(Keycode::Escape);
+        }
+        assert_eq!(h.r.coordinate, Coordinate::General, "after {keys:?}");
+    }
+
+    h.key(Keycode::Left);
+    h.go_to("playground");
+    h.key(Keycode::Right);
+    h.go_to("moving inside one row");
+    h.key(Keycode::Right);
+    h.go_to("First button");
+    h.key(Keycode::Right);
+    seen.push(h.r.mode_id());
+    h.key(Keycode::Escape);
+    h.key(Keycode::Left);
+    h.go_to("Prefix text");
+    h.key(Keycode::Right);
+    h.key(Keycode::Return);
+    seen.push(h.r.mode_id());
+
+    let missing: Vec<_> = MODES.iter().filter(|id| !seen.contains(id)).collect();
+    assert!(missing.is_empty(), "never got into {missing:?}: {seen:?}");
 }

@@ -680,6 +680,8 @@ pub fn apply_startup(r: &mut AppRenderer, settings: &AccessibilitySettings, stan
     // General still closes the superkey, and the app's tabs, undo and timeline
     // keys do nothing.
     r.launcher_window = true;
+    // Ctrl+Shift+M names only the modes there are here.
+    r.modes_manual = crate::i18n::MODES;
     r.palette_theme = if settings.color_scheme.as_deref() == Some("light") {
         PaletteTheme::Light
     } else {

@@ -14,7 +14,10 @@ search for General mode, so the app's keymap (Insert mode on the tutorial's
 inputs and the Store's tier pages among it) works there, and turns both back
 on when the cursor leaves the section. `launcher_window` stays on
 throughout: Escape in General closes the superkey there too, and the keys only
-the app has (tabs, undo and redo, the timeline) do nothing.
+the app has (tabs, undo and redo, the timeline) do nothing. The modes manual
+(Ctrl+Shift+M) there lists only the superkey's own modes, `i18n::MODES`, handed
+to `AppRenderer::modes_manual`. A mode that comes or goes in sicompass-ui has to
+be weighed there too, and a test presses the keys.
 
 A bare Super tap only opens the superkey. While it is open the tap does
 nothing (`State::open_superkey`), so a stray Super never loses the user's

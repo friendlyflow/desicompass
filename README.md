@@ -59,7 +59,8 @@ Super held after its name (`Status [b]`):
 - **Tutorial**: the Sicompass tutorial. In a desicompass session it is here
   rather than in Sicompass. Inside it the superkey works like Sicompass, in
   General mode, because those are the keys it teaches. Tabs, undo and the
-  timeline are the exceptions, since the superkey keeps nothing. Left at its
+  timeline are the exceptions, since the superkey keeps nothing. Ctrl+Shift+M
+  explains the modes it has. Left at its
   top goes back to the list and to searching, and Escape closes the superkey.
 - **Store**: the Sicompass Store, where programs are installed, updated and
   removed. Press `Super+S` twice quickly to open it. In a desicompass session it

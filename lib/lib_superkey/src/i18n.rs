@@ -16,6 +16,27 @@ pub const BUNDLES: [(&str, &str); 4] = [
     ("de-BE", include_str!("../locales/de-BE.ftl")),
 ];
 
+/// The modes the superkey has, which Ctrl+Shift+M explains inside the tutorial and the
+/// Store: sicompass-ui's lines for them, in the app's order. None for a mode it lacks
+/// (tabs, goto, visual, paste, trash, the timeline, a terminal's commands). Two that a key
+/// still opens are left out as well, because neither is of use here: command mode, whose
+/// list is empty, and controls mode, whose lines are for the app's own window.
+pub const MODES: &[&str] = &[
+    "general",
+    "insert",
+    "insert-scroll",
+    "search",
+    "extended-search",
+    "input-search",
+    "scroll",
+    "scroll-search",
+    "in-element",
+    "dashboard",
+    "manual",
+    "meta",
+    "modes-manual",
+];
+
 /// Register the bundles. Idempotent, so every entry point (and every test) can
 /// call it without caring whether another already has.
 pub fn init() {
@@ -75,6 +96,18 @@ mod tests {
                 extra.is_empty(),
                 "{locale} has keys English lacks: {extra:?}"
             );
+        }
+    }
+
+    /// Every mode of `MODES` is one sicompass-ui has a line for.
+    #[test]
+    fn every_mode_has_a_line() {
+        for id in MODES {
+            assert!(
+                sicompass_ui::app_state::MODES_MANUAL.contains(id),
+                "no mode is called {id}"
+            );
+            assert!(!sicompass_ui::app_state::modes_manual_line(id).is_empty());
         }
     }
 
